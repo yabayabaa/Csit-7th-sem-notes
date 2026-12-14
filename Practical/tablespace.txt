@@ -1,0 +1,315 @@
+SQL> show con_name;
+
+CON_NAME                                                                        
+------------------------------                                                  
+CDB$ROOT                                                                        
+SQL> alter session set container=xepdb1;
+
+Session altered.
+
+SQL> show con_name;
+
+CON_NAME                                                                        
+------------------------------                                                  
+XEPDB1                                                                          
+SQL> desc dba_data_files;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ FILE_NAME                                          VARCHAR2(513)
+ FILE_ID                                            NUMBER
+ TABLESPACE_NAME                                    VARCHAR2(30)
+ BYTES                                              NUMBER
+ BLOCKS                                             NUMBER
+ STATUS                                             VARCHAR2(9)
+ RELATIVE_FNO                                       NUMBER
+ AUTOEXTENSIBLE                                     VARCHAR2(3)
+ MAXBYTES                                           NUMBER
+ MAXBLOCKS                                          NUMBER
+ INCREMENT_BY                                       NUMBER
+ USER_BYTES                                         NUMBER
+ USER_BLOCKS                                        NUMBER
+ ONLINE_STATUS                                      VARCHAR2(7)
+ LOST_WRITE_PROTECT                                 VARCHAR2(7)
+
+SQL> column file_name format a60;
+SQL> set linesize 120;
+SQL> select file_name,tablespace_name,bytes/1024/1024 sizeinMB from dba_data_files;
+
+FILE_NAME                                                    TABLESPACE_NAME                  SIZEINMB                  
+------------------------------------------------------------ ------------------------------ ----------                  
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE4 SYSTEM                                300                  
+1C09804F673E5910009\DATAFILE\O1_MF_SYSTEM_LSYP6W2R_.DBF                                                                 
+                                                                                                                        
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE4 SYSAUX                                620                  
+1C09804F673E5910009\DATAFILE\O1_MF_SYSAUX_LSYP6W2Y_.DBF                                                                 
+                                                                                                                        
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE4 UNDOTBS1                              100                  
+1C09804F673E5910009\DATAFILE\O1_MF_UNDOTBS1_LSYP6W31_.DBF                                                               
+                                                                                                                        
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE4 USERS                                  15                  
+1C09804F673E5910009\DATAFILE\USERS02.DBF                                                                                
+
+FILE_NAME                                                    TABLESPACE_NAME                  SIZEINMB                  
+------------------------------------------------------------ ------------------------------ ----------                  
+                                                                                                                        
+
+SQL> column tablespace_name format a20;
+SQL> /
+
+FILE_NAME                                                    TABLESPACE_NAME        SIZEINMB                            
+------------------------------------------------------------ -------------------- ----------                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE4 SYSTEM                      300                            
+1C09804F673E5910009\DATAFILE\O1_MF_SYSTEM_LSYP6W2R_.DBF                                                                 
+                                                                                                                        
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE4 SYSAUX                      620                            
+1C09804F673E5910009\DATAFILE\O1_MF_SYSAUX_LSYP6W2Y_.DBF                                                                 
+                                                                                                                        
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE4 UNDOTBS1                    100                            
+1C09804F673E5910009\DATAFILE\O1_MF_UNDOTBS1_LSYP6W31_.DBF                                                               
+                                                                                                                        
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE4 USERS                        15                            
+1C09804F673E5910009\DATAFILE\USERS02.DBF                                                                                
+
+FILE_NAME                                                    TABLESPACE_NAME        SIZEINMB                            
+------------------------------------------------------------ -------------------- ----------                            
+                                                                                                                        
+
+SQL> set pagesize 20;
+SQL> /
+
+FILE_NAME                                                    TABLESPACE_NAME        SIZEINMB                            
+------------------------------------------------------------ -------------------- ----------                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE4 SYSTEM                      300                            
+1C09804F673E5910009\DATAFILE\O1_MF_SYSTEM_LSYP6W2R_.DBF                                                                 
+                                                                                                                        
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE4 SYSAUX                      620                            
+1C09804F673E5910009\DATAFILE\O1_MF_SYSAUX_LSYP6W2Y_.DBF                                                                 
+                                                                                                                        
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE4 UNDOTBS1                    100                            
+1C09804F673E5910009\DATAFILE\O1_MF_UNDOTBS1_LSYP6W31_.DBF                                                               
+                                                                                                                        
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE4 USERS                        15                            
+1C09804F673E5910009\DATAFILE\USERS02.DBF                                                                                
+                                                                                                                        
+
+SQL> conn sys as sysdba
+Connected.
+SQL> select file_name,tablespace_name,bytes/1024/1024 sizeinMB from dba_data_files;
+
+FILE_NAME                                                    TABLESPACE_NAME        SIZEINMB                            
+------------------------------------------------------------ -------------------- ----------                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\USERS01.DBF      USERS                        50                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\UNDOTBS01.DBF    UNDOTBS1                    115                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSTEM01.DBF     SYSTEM                     1370                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSAUX01.DBF     SYSAUX                     1250                            
+
+SQL> select file_name,tablespace_name,bytes/1024/1024 sizeinMB from dba_temp_files;
+
+FILE_NAME                                                    TABLESPACE_NAME        SIZEINMB                            
+------------------------------------------------------------ -------------------- ----------                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\TEMP01.DBF       TEMP                         32                            
+
+SQL> create tablespace hr datafile 'C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\hr01.dbf' size 1M autoextend on next 1M maxsize 10G;
+
+Tablespace created.
+
+SQL> select file_name,tablespace_name,bytes/1024/1024 sizeinMB from dba_data_files;
+
+FILE_NAME                                                    TABLESPACE_NAME        SIZEINMB                            
+------------------------------------------------------------ -------------------- ----------                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\USERS01.DBF      USERS                        50                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\UNDOTBS01.DBF    UNDOTBS1                    115                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSTEM01.DBF     SYSTEM                     1370                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSAUX01.DBF     SYSAUX                     1250                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\HR01.DBF         HR                            1                            
+
+SQL> alter tablespace hr rename to acc;
+
+Tablespace altered.
+
+SQL> select file_name,tablespace_name,bytes/1024/1024 sizeinMB from dba_data_files;
+
+FILE_NAME                                                    TABLESPACE_NAME        SIZEINMB                            
+------------------------------------------------------------ -------------------- ----------                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\USERS01.DBF      USERS                        50                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\UNDOTBS01.DBF    UNDOTBS1                    115                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSTEM01.DBF     SYSTEM                     1370                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSAUX01.DBF     SYSAUX                     1250                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\HR01.DBF         ACC                           1                            
+
+SQL> alter database datafile 'C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\HR01.DBF' size 2M;
+alter database datafile 'C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\HR01.DBF' size 2M
+                                                                               *
+ERROR at line 1:
+ORA-01916: keyword ONLINE, OFFLINE, RESIZE, AUTOEXTEND, END, DROP, ENABLE, REMOVE, SUSPEND, ENCRYPT, or DECRYPT 
+expected 
+
+
+SQL> alter database datafile 'C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\HR01.DBF' resize 2M;
+
+Database altered.
+
+SQL> select file_name,tablespace_name,bytes/1024/1024 sizeinMB from dba_data_files;
+
+FILE_NAME                                                    TABLESPACE_NAME        SIZEINMB                            
+------------------------------------------------------------ -------------------- ----------                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\USERS01.DBF      USERS                        50                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\UNDOTBS01.DBF    UNDOTBS1                    115                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSTEM01.DBF     SYSTEM                     1370                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSAUX01.DBF     SYSAUX                     1250                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\HR01.DBF         ACC                           2                            
+
+SQL> alter tablespace acc add datafile 'C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\HR02.DBF' size 1M;
+
+Tablespace altered.
+
+SQL> select file_name,tablespace_name,bytes/1024/1024 sizeinMB from dba_data_files;
+
+FILE_NAME                                                    TABLESPACE_NAME        SIZEINMB                            
+------------------------------------------------------------ -------------------- ----------                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\USERS01.DBF      USERS                        50                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\UNDOTBS01.DBF    UNDOTBS1                    115                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSTEM01.DBF     SYSTEM                     1370                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSAUX01.DBF     SYSAUX                     1250                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\HR01.DBF         ACC                           2                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\HR02.DBF         ACC                           1                            
+
+6 rows selected.
+
+SQL> alter tablespace acc drop datafile 'C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\HR01.dbf'
+  2  ;
+alter tablespace acc drop datafile 'C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\HR01.dbf'
+*
+ERROR at line 1:
+ORA-03263: cannot drop the first file of tablespace ACC 
+
+
+SQL> alter tablespace acc drop datafile 'C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\HR02.dbf';
+
+Tablespace altered.
+
+SQL> select file_name,tablespace_name,bytes/1024/1024 sizeinMB from dba_data_files;
+
+FILE_NAME                                                    TABLESPACE_NAME        SIZEINMB                            
+------------------------------------------------------------ -------------------- ----------                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\USERS01.DBF      USERS                        50                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\UNDOTBS01.DBF    UNDOTBS1                    115                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSTEM01.DBF     SYSTEM                     1370                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSAUX01.DBF     SYSAUX                     1250                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\HR01.DBF         ACC                           2                            
+
+SQL> drop tablespace acc including contents and datafiles;
+
+Tablespace dropped.
+
+SQL> select file_name,tablespace_name,bytes/1024/1024 sizeinMB from dba_data_files;
+
+FILE_NAME                                                    TABLESPACE_NAME        SIZEINMB                            
+------------------------------------------------------------ -------------------- ----------                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\USERS01.DBF      USERS                        50                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\UNDOTBS01.DBF    UNDOTBS1                    115                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSTEM01.DBF     SYSTEM                     1370                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSAUX01.DBF     SYSAUX                     1250                            
+
+SQL> create tablespace hr datafile 'C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\HR01.DBF' size 1M;
+
+Tablespace created.
+
+SQL> select file_name,tablespace_name,bytes/1024/1024 sizeinMB from dba_data_files;
+
+FILE_NAME                                                    TABLESPACE_NAME        SIZEINMB                            
+------------------------------------------------------------ -------------------- ----------                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\USERS01.DBF      USERS                        50                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\UNDOTBS01.DBF    UNDOTBS1                    115                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSTEM01.DBF     SYSTEM                     1370                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSAUX01.DBF     SYSAUX                     1250                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\HR01.DBF         HR                            1                            
+
+SQL> alter tablespace hr offline;
+
+Tablespace altered.
+
+SQL> desc v$tablespace;
+ Name                                                              Null?    Type
+ ----------------------------------------------------------------- -------- --------------------------------------------
+ TS#                                                                        NUMBER
+ NAME                                                                       VARCHAR2(30)
+ INCLUDED_IN_DATABASE_BACKUP                                                VARCHAR2(3)
+ BIGFILE                                                                    VARCHAR2(3)
+ FLASHBACK_ON                                                               VARCHAR2(3)
+ ENCRYPT_IN_BACKUP                                                          VARCHAR2(3)
+ CON_ID                                                                     NUMBER
+
+SQL> desc dba_data_files;
+ Name                                                              Null?    Type
+ ----------------------------------------------------------------- -------- --------------------------------------------
+ FILE_NAME                                                                  VARCHAR2(513)
+ FILE_ID                                                                    NUMBER
+ TABLESPACE_NAME                                                            VARCHAR2(30)
+ BYTES                                                                      NUMBER
+ BLOCKS                                                                     NUMBER
+ STATUS                                                                     VARCHAR2(9)
+ RELATIVE_FNO                                                               NUMBER
+ AUTOEXTENSIBLE                                                             VARCHAR2(3)
+ MAXBYTES                                                                   NUMBER
+ MAXBLOCKS                                                                  NUMBER
+ INCREMENT_BY                                                               NUMBER
+ USER_BYTES                                                                 NUMBER
+ USER_BLOCKS                                                                NUMBER
+ ONLINE_STATUS                                                              VARCHAR2(7)
+ LOST_WRITE_PROTECT                                                         VARCHAR2(7)
+
+SQL> select file_name,tablespace_name,bytes/1024/1024 sizeinMB,status from dba_data_files;
+
+FILE_NAME                                                    TABLESPACE_NAME        SIZEINMB STATUS                     
+------------------------------------------------------------ -------------------- ---------- ---------                  
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\USERS01.DBF      USERS                        50 AVAILABLE                  
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\UNDOTBS01.DBF    UNDOTBS1                    115 AVAILABLE                  
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSTEM01.DBF     SYSTEM                     1370 AVAILABLE                  
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSAUX01.DBF     SYSAUX                     1250 AVAILABLE                  
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\HR01.DBF         HR                              AVAILABLE                  
+
+SQL> host mv C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\HR01.DBF to C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\HR01.DBF
+
+SQL> host move C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\HR01.DBF C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\HR01.DBF
+
+SQL> alter tablespace hr online;
+alter tablespace hr online
+*
+ERROR at line 1:
+ORA-01157: cannot identify/lock data file 88 - see DBWR trace file 
+ORA-01110: data file 88: 'C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\HR01.DBF' 
+
+
+SQL> alter database rename file 'C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\HR01.DBF' to 'C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\HR01.DBF';
+
+Database altered.
+
+SQL> alter tablespace hr online;
+
+Tablespace altered.
+
+SQL> select file_name,tablespace_name,bytes/1024/1024 sizeinMB,status from dba_data_files;
+
+FILE_NAME                                                    TABLESPACE_NAME        SIZEINMB STATUS                     
+------------------------------------------------------------ -------------------- ---------- ---------                  
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\USERS01.DBF      USERS                        50 AVAILABLE                  
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\UNDOTBS01.DBF    UNDOTBS1                    115 AVAILABLE                  
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSTEM01.DBF     SYSTEM                     1370 AVAILABLE                  
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSAUX01.DBF     SYSAUX                     1250 AVAILABLE                  
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\HR01.DBF            HR                            1 AVAILABLE                  
+
+SQL> drop tablespace hr;
+
+Tablespace dropped.
+
+SQL> select file_name,tablespace_name,bytes/1024/1024 sizeinMB,status from dba_data_files;
+
+FILE_NAME                                                    TABLESPACE_NAME        SIZEINMB STATUS                     
+------------------------------------------------------------ -------------------- ---------- ---------                  
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\USERS01.DBF      USERS                        50 AVAILABLE                  
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\UNDOTBS01.DBF    UNDOTBS1                    115 AVAILABLE                  
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSTEM01.DBF     SYSTEM                     1370 AVAILABLE                  
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSAUX01.DBF     SYSAUX                     1250 AVAILABLE                  
+
+SQL> spool off;

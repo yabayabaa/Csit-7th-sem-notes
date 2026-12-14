@@ -1,0 +1,1248 @@
+SQL> alter session set container=xepdb1;
+
+Session altered.
+
+SQL> sho user;
+USER is "SYS"
+SQL> sho con_name;
+
+CON_NAME                                                                        
+------------------------------                                                  
+XEPDB1                                                                          
+SQL> clear screen;
+
+SQL> --we will learn profile
+SQL> select profile from dba_users;
+
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+TEST_PROFILE                                                                    
+DEFAULT                                                                         
+
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+DEFAULT                                                                         
+
+117 rows selected.
+
+SQL> select username,profile from dba_users;
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+SYS                                                                             
+DEFAULT                                                                         
+                                                                                
+SYSTEM                                                                          
+DEFAULT                                                                         
+                                                                                
+XS$NULL                                                                         
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+GSMCATUSER                                                                      
+DEFAULT                                                                         
+                                                                                
+C##USER4                                                                        
+DEFAULT                                                                         
+                                                                                
+C##GAUTAM                                                                       
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+C##PRENSU                                                                       
+DEFAULT                                                                         
+                                                                                
+C##UMANG                                                                        
+DEFAULT                                                                         
+                                                                                
+MDDATA                                                                          
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+KISHOR                                                                          
+TEST_PROFILE                                                                    
+                                                                                
+C##CSIT                                                                         
+DEFAULT                                                                         
+                                                                                
+DBSNMP                                                                          
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+APPQOSSYS                                                                       
+DEFAULT                                                                         
+                                                                                
+C##SITA                                                                         
+DEFAULT                                                                         
+                                                                                
+C##BALEN                                                                        
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+PAWAN                                                                           
+DEFAULT                                                                         
+                                                                                
+C##LEELA                                                                        
+DEFAULT                                                                         
+                                                                                
+RIJAN                                                                           
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+GAUTAM                                                                          
+DEFAULT                                                                         
+                                                                                
+C##CHANDANI                                                                     
+DEFAULT                                                                         
+                                                                                
+C##ANKIT                                                                        
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+SYSBACKUP                                                                       
+DEFAULT                                                                         
+                                                                                
+C##USER5                                                                        
+DEFAULT                                                                         
+                                                                                
+GSMUSER                                                                         
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+GGSYS                                                                           
+DEFAULT                                                                         
+                                                                                
+ANONYMOUS                                                                       
+DEFAULT                                                                         
+                                                                                
+REMOTE_SCHEDULER_AGENT                                                          
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+DBSFWUSER                                                                       
+DEFAULT                                                                         
+                                                                                
+C##SHRISTI                                                                      
+DEFAULT                                                                         
+                                                                                
+C##AKRITI                                                                       
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+C##AAYUSHA                                                                      
+DEFAULT                                                                         
+                                                                                
+C##RANJU                                                                        
+DEFAULT                                                                         
+                                                                                
+RABIN                                                                           
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+C##OUSER                                                                        
+DEFAULT                                                                         
+                                                                                
+KAMAL                                                                           
+DEFAULT                                                                         
+                                                                                
+SANCHITA                                                                        
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+CTXSYS                                                                          
+DEFAULT                                                                         
+                                                                                
+C##USER2                                                                        
+DEFAULT                                                                         
+                                                                                
+USER_PROXY                                                                      
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+SUSHILA                                                                         
+DEFAULT                                                                         
+                                                                                
+SYSRAC                                                                          
+DEFAULT                                                                         
+                                                                                
+C##MADHU                                                                        
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+NAWARAJ                                                                         
+DEFAULT                                                                         
+                                                                                
+SI_INFORMTN_SCHEMA                                                              
+DEFAULT                                                                         
+                                                                                
+DVSYS                                                                           
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+DVF                                                                             
+DEFAULT                                                                         
+                                                                                
+PDBUSER                                                                         
+DEFAULT                                                                         
+                                                                                
+C##GITA                                                                         
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+DIAPK                                                                           
+DEFAULT                                                                         
+                                                                                
+AKRITI                                                                          
+DEFAULT                                                                         
+                                                                                
+C##YOG                                                                          
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+RAM                                                                             
+DEFAULT                                                                         
+                                                                                
+C##ANUPA                                                                        
+DEFAULT                                                                         
+                                                                                
+OJVMSYS                                                                         
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+C##DIPESH                                                                       
+DEFAULT                                                                         
+                                                                                
+C##ASLESHA                                                                      
+DEFAULT                                                                         
+                                                                                
+AUDSYS                                                                          
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+AAYUSA                                                                          
+DEFAULT                                                                         
+                                                                                
+USER_NO_AUTH                                                                    
+DEFAULT                                                                         
+                                                                                
+C##SABANA                                                                       
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+C##RANJANA                                                                      
+DEFAULT                                                                         
+                                                                                
+C##NIMA                                                                         
+DEFAULT                                                                         
+                                                                                
+GSMADMIN_INTERNAL                                                               
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+DIP                                                                             
+DEFAULT                                                                         
+                                                                                
+C##LAXMAN                                                                       
+DEFAULT                                                                         
+                                                                                
+C##RASHMI                                                                       
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+SRIJESH                                                                         
+DEFAULT                                                                         
+                                                                                
+C##RAM                                                                          
+DEFAULT                                                                         
+                                                                                
+PRAMILA                                                                         
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+RIYA                                                                            
+DEFAULT                                                                         
+                                                                                
+C##BIDUR                                                                        
+DEFAULT                                                                         
+                                                                                
+ORDPLUGINS                                                                      
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+C##KAJAL                                                                        
+DEFAULT                                                                         
+                                                                                
+KRISH                                                                           
+DEFAULT                                                                         
+                                                                                
+C##YOGARAJ                                                                      
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+PURNIKA                                                                         
+DEFAULT                                                                         
+                                                                                
+C##KULAJA                                                                       
+DEFAULT                                                                         
+                                                                                
+SYSKM                                                                           
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+C##RABINA                                                                       
+DEFAULT                                                                         
+                                                                                
+KAUSHAL                                                                         
+DEFAULT                                                                         
+                                                                                
+OLAPSYS                                                                         
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+MDSYS                                                                           
+DEFAULT                                                                         
+                                                                                
+LBACSYS                                                                         
+DEFAULT                                                                         
+                                                                                
+PUJA                                                                            
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+DGPDB_INT                                                                       
+DEFAULT                                                                         
+                                                                                
+ORDDATA                                                                         
+DEFAULT                                                                         
+                                                                                
+C##USER1                                                                        
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+C##SANTOSH                                                                      
+DEFAULT                                                                         
+                                                                                
+SABU                                                                            
+DEFAULT                                                                         
+                                                                                
+C##JIRA                                                                         
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+C##MANJIL                                                                       
+DEFAULT                                                                         
+                                                                                
+C##SHOVA                                                                        
+DEFAULT                                                                         
+                                                                                
+APIL                                                                            
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+C##DIKSHYA                                                                      
+DEFAULT                                                                         
+                                                                                
+SHARON                                                                          
+DEFAULT                                                                         
+                                                                                
+OUTLN                                                                           
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+ORACLE_OCM                                                                      
+DEFAULT                                                                         
+                                                                                
+SYS$UMF                                                                         
+DEFAULT                                                                         
+                                                                                
+C##MIT                                                                          
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+C##LUNA                                                                         
+DEFAULT                                                                         
+                                                                                
+C##DIPISHA                                                                      
+DEFAULT                                                                         
+                                                                                
+C##BARSHA                                                                       
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+C##USER3                                                                        
+DEFAULT                                                                         
+                                                                                
+XDB                                                                             
+DEFAULT                                                                         
+                                                                                
+C##BIPIN                                                                        
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+C##RABIN                                                                        
+DEFAULT                                                                         
+                                                                                
+DILASHA                                                                         
+DEFAULT                                                                         
+                                                                                
+SYSDG                                                                           
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+ORDSYS                                                                          
+DEFAULT                                                                         
+                                                                                
+C##MIT1                                                                         
+DEFAULT                                                                         
+                                                                                
+C##PUNIKA                                                                       
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+C##BIT                                                                          
+DEFAULT                                                                         
+                                                                                
+SHANKER                                                                         
+DEFAULT                                                                         
+                                                                                
+C##PUJAN                                                                        
+DEFAULT                                                                         
+                                                                                
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+PROFILE                                                                         
+--------------------------------------------------------------------------------
+WMSYS                                                                           
+DEFAULT                                                                         
+                                                                                
+C##RAJIV                                                                        
+DEFAULT                                                                         
+                                                                                
+C##PAWAN                                                                        
+DEFAULT                                                                         
+                                                                                
+
+117 rows selected.
+
+SQL> column username format a10;
+SQL> column profile format a10;
+SQL> select username,profile from dba_users;
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+SYS        DEFAULT                                                              
+SYSTEM     DEFAULT                                                              
+XS$NULL    DEFAULT                                                              
+GSMCATUSER DEFAULT                                                              
+C##USER4   DEFAULT                                                              
+C##GAUTAM  DEFAULT                                                              
+C##PRENSU  DEFAULT                                                              
+C##UMANG   DEFAULT                                                              
+MDDATA     DEFAULT                                                              
+KISHOR     TEST_PROFI                                                           
+           LE                                                                   
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+                                                                                
+C##CSIT    DEFAULT                                                              
+DBSNMP     DEFAULT                                                              
+APPQOSSYS  DEFAULT                                                              
+C##SITA    DEFAULT                                                              
+C##BALEN   DEFAULT                                                              
+PAWAN      DEFAULT                                                              
+C##LEELA   DEFAULT                                                              
+RIJAN      DEFAULT                                                              
+GAUTAM     DEFAULT                                                              
+C##CHANDAN DEFAULT                                                              
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+I                                                                               
+                                                                                
+C##ANKIT   DEFAULT                                                              
+SYSBACKUP  DEFAULT                                                              
+C##USER5   DEFAULT                                                              
+GSMUSER    DEFAULT                                                              
+GGSYS      DEFAULT                                                              
+ANONYMOUS  DEFAULT                                                              
+REMOTE_SCH DEFAULT                                                              
+EDULER_AGE                                                                      
+NT                                                                              
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+                                                                                
+DBSFWUSER  DEFAULT                                                              
+C##SHRISTI DEFAULT                                                              
+C##AKRITI  DEFAULT                                                              
+C##AAYUSHA DEFAULT                                                              
+C##RANJU   DEFAULT                                                              
+RABIN      DEFAULT                                                              
+C##OUSER   DEFAULT                                                              
+KAMAL      DEFAULT                                                              
+SANCHITA   DEFAULT                                                              
+CTXSYS     DEFAULT                                                              
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+C##USER2   DEFAULT                                                              
+USER_PROXY DEFAULT                                                              
+SUSHILA    DEFAULT                                                              
+SYSRAC     DEFAULT                                                              
+C##MADHU   DEFAULT                                                              
+NAWARAJ    DEFAULT                                                              
+SI_INFORMT DEFAULT                                                              
+N_SCHEMA                                                                        
+                                                                                
+DVSYS      DEFAULT                                                              
+DVF        DEFAULT                                                              
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+PDBUSER    DEFAULT                                                              
+C##GITA    DEFAULT                                                              
+DIAPK      DEFAULT                                                              
+AKRITI     DEFAULT                                                              
+C##YOG     DEFAULT                                                              
+RAM        DEFAULT                                                              
+C##ANUPA   DEFAULT                                                              
+OJVMSYS    DEFAULT                                                              
+C##DIPESH  DEFAULT                                                              
+C##ASLESHA DEFAULT                                                              
+AUDSYS     DEFAULT                                                              
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+AAYUSA     DEFAULT                                                              
+USER_NO_AU DEFAULT                                                              
+TH                                                                              
+                                                                                
+C##SABANA  DEFAULT                                                              
+C##RANJANA DEFAULT                                                              
+C##NIMA    DEFAULT                                                              
+GSMADMIN_I DEFAULT                                                              
+NTERNAL                                                                         
+                                                                                
+DIP        DEFAULT                                                              
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+C##LAXMAN  DEFAULT                                                              
+C##RASHMI  DEFAULT                                                              
+SRIJESH    DEFAULT                                                              
+C##RAM     DEFAULT                                                              
+PRAMILA    DEFAULT                                                              
+RIYA       DEFAULT                                                              
+C##BIDUR   DEFAULT                                                              
+ORDPLUGINS DEFAULT                                                              
+C##KAJAL   DEFAULT                                                              
+KRISH      DEFAULT                                                              
+C##YOGARAJ DEFAULT                                                              
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+PURNIKA    DEFAULT                                                              
+C##KULAJA  DEFAULT                                                              
+SYSKM      DEFAULT                                                              
+C##RABINA  DEFAULT                                                              
+KAUSHAL    DEFAULT                                                              
+OLAPSYS    DEFAULT                                                              
+MDSYS      DEFAULT                                                              
+LBACSYS    DEFAULT                                                              
+PUJA       DEFAULT                                                              
+DGPDB_INT  DEFAULT                                                              
+ORDDATA    DEFAULT                                                              
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+C##USER1   DEFAULT                                                              
+C##SANTOSH DEFAULT                                                              
+SABU       DEFAULT                                                              
+C##JIRA    DEFAULT                                                              
+C##MANJIL  DEFAULT                                                              
+C##SHOVA   DEFAULT                                                              
+APIL       DEFAULT                                                              
+C##DIKSHYA DEFAULT                                                              
+SHARON     DEFAULT                                                              
+OUTLN      DEFAULT                                                              
+ORACLE_OCM DEFAULT                                                              
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+SYS$UMF    DEFAULT                                                              
+C##MIT     DEFAULT                                                              
+C##LUNA    DEFAULT                                                              
+C##DIPISHA DEFAULT                                                              
+C##BARSHA  DEFAULT                                                              
+C##USER3   DEFAULT                                                              
+XDB        DEFAULT                                                              
+C##BIPIN   DEFAULT                                                              
+C##RABIN   DEFAULT                                                              
+DILASHA    DEFAULT                                                              
+SYSDG      DEFAULT                                                              
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+ORDSYS     DEFAULT                                                              
+C##MIT1    DEFAULT                                                              
+C##PUNIKA  DEFAULT                                                              
+C##BIT     DEFAULT                                                              
+SHANKER    DEFAULT                                                              
+C##PUJAN   DEFAULT                                                              
+WMSYS      DEFAULT                                                              
+C##RAJIV   DEFAULT                                                              
+C##PAWAN   DEFAULT                                                              
+
+117 rows selected.
+
+SQL> sho con_name;
+
+CON_NAME                                                                        
+------------------------------                                                  
+XEPDB1                                                                          
+SQL> select username,profile from dba_users order by 1;
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+AAYUSA     DEFAULT                                                              
+AKRITI     DEFAULT                                                              
+ANONYMOUS  DEFAULT                                                              
+APIL       DEFAULT                                                              
+APPQOSSYS  DEFAULT                                                              
+AUDSYS     DEFAULT                                                              
+C##AAYUSHA DEFAULT                                                              
+C##AKRITI  DEFAULT                                                              
+C##ANKIT   DEFAULT                                                              
+C##ANUPA   DEFAULT                                                              
+C##ASLESHA DEFAULT                                                              
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+C##BALEN   DEFAULT                                                              
+C##BARSHA  DEFAULT                                                              
+C##BIDUR   DEFAULT                                                              
+C##BIPIN   DEFAULT                                                              
+C##BIT     DEFAULT                                                              
+C##CHANDAN DEFAULT                                                              
+I                                                                               
+                                                                                
+C##CSIT    DEFAULT                                                              
+C##DIKSHYA DEFAULT                                                              
+C##DIPESH  DEFAULT                                                              
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+C##DIPISHA DEFAULT                                                              
+C##GAUTAM  DEFAULT                                                              
+C##GITA    DEFAULT                                                              
+C##JIRA    DEFAULT                                                              
+C##KAJAL   DEFAULT                                                              
+C##KULAJA  DEFAULT                                                              
+C##LAXMAN  DEFAULT                                                              
+C##LEELA   DEFAULT                                                              
+C##LUNA    DEFAULT                                                              
+C##MADHU   DEFAULT                                                              
+C##MANJIL  DEFAULT                                                              
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+C##MIT     DEFAULT                                                              
+C##MIT1    DEFAULT                                                              
+C##NIMA    DEFAULT                                                              
+C##OUSER   DEFAULT                                                              
+C##PAWAN   DEFAULT                                                              
+C##PRENSU  DEFAULT                                                              
+C##PUJAN   DEFAULT                                                              
+C##PUNIKA  DEFAULT                                                              
+C##RABIN   DEFAULT                                                              
+C##RABINA  DEFAULT                                                              
+C##RAJIV   DEFAULT                                                              
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+C##RAM     DEFAULT                                                              
+C##RANJANA DEFAULT                                                              
+C##RANJU   DEFAULT                                                              
+C##RASHMI  DEFAULT                                                              
+C##SABANA  DEFAULT                                                              
+C##SANTOSH DEFAULT                                                              
+C##SHOVA   DEFAULT                                                              
+C##SHRISTI DEFAULT                                                              
+C##SITA    DEFAULT                                                              
+C##UMANG   DEFAULT                                                              
+C##USER1   DEFAULT                                                              
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+C##USER2   DEFAULT                                                              
+C##USER3   DEFAULT                                                              
+C##USER4   DEFAULT                                                              
+C##USER5   DEFAULT                                                              
+C##YOG     DEFAULT                                                              
+C##YOGARAJ DEFAULT                                                              
+CTXSYS     DEFAULT                                                              
+DBSFWUSER  DEFAULT                                                              
+DBSNMP     DEFAULT                                                              
+DGPDB_INT  DEFAULT                                                              
+DIAPK      DEFAULT                                                              
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+DILASHA    DEFAULT                                                              
+DIP        DEFAULT                                                              
+DVF        DEFAULT                                                              
+DVSYS      DEFAULT                                                              
+GAUTAM     DEFAULT                                                              
+GGSYS      DEFAULT                                                              
+GSMADMIN_I DEFAULT                                                              
+NTERNAL                                                                         
+                                                                                
+GSMCATUSER DEFAULT                                                              
+GSMUSER    DEFAULT                                                              
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+KAMAL      DEFAULT                                                              
+KAUSHAL    DEFAULT                                                              
+KISHOR     TEST_PROFI                                                           
+           LE                                                                   
+                                                                                
+KRISH      DEFAULT                                                              
+LBACSYS    DEFAULT                                                              
+MDDATA     DEFAULT                                                              
+MDSYS      DEFAULT                                                              
+NAWARAJ    DEFAULT                                                              
+OJVMSYS    DEFAULT                                                              
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+OLAPSYS    DEFAULT                                                              
+ORACLE_OCM DEFAULT                                                              
+ORDDATA    DEFAULT                                                              
+ORDPLUGINS DEFAULT                                                              
+ORDSYS     DEFAULT                                                              
+OUTLN      DEFAULT                                                              
+PAWAN      DEFAULT                                                              
+PDBUSER    DEFAULT                                                              
+PRAMILA    DEFAULT                                                              
+PUJA       DEFAULT                                                              
+PURNIKA    DEFAULT                                                              
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+RABIN      DEFAULT                                                              
+RAM        DEFAULT                                                              
+REMOTE_SCH DEFAULT                                                              
+EDULER_AGE                                                                      
+NT                                                                              
+                                                                                
+RIJAN      DEFAULT                                                              
+RIYA       DEFAULT                                                              
+SABU       DEFAULT                                                              
+SANCHITA   DEFAULT                                                              
+SHANKER    DEFAULT                                                              
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+SHARON     DEFAULT                                                              
+SI_INFORMT DEFAULT                                                              
+N_SCHEMA                                                                        
+                                                                                
+SRIJESH    DEFAULT                                                              
+SUSHILA    DEFAULT                                                              
+SYS        DEFAULT                                                              
+SYS$UMF    DEFAULT                                                              
+SYSBACKUP  DEFAULT                                                              
+SYSDG      DEFAULT                                                              
+SYSKM      DEFAULT                                                              
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+SYSRAC     DEFAULT                                                              
+SYSTEM     DEFAULT                                                              
+USER_NO_AU DEFAULT                                                              
+TH                                                                              
+                                                                                
+USER_PROXY DEFAULT                                                              
+WMSYS      DEFAULT                                                              
+XDB        DEFAULT                                                              
+XS$NULL    DEFAULT                                                              
+
+117 rows selected.
+
+SQL> desc dba_profiles;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ PROFILE                                   NOT NULL VARCHAR2(128)
+ RESOURCE_NAME                             NOT NULL VARCHAR2(32)
+ RESOURCE_TYPE                                      VARCHAR2(8)
+ LIMIT                                              VARCHAR2(257)
+ COMMON                                             VARCHAR2(3)
+ INHERITED                                          VARCHAR2(3)
+ IMPLICIT                                           VARCHAR2(3)
+ ORACLE_MAINTAINED                                  VARCHAR2(3)
+ MANDATORY                                          VARCHAR2(3)
+
+SQL> column limit format a20;
+SQL> select profile,resource_name,resource_type , limit from dba_profiles where profile='DEFAULT';
+
+PROFILE    RESOURCE_NAME                    RESOURCE LIMIT                      
+---------- -------------------------------- -------- --------------------       
+DEFAULT    FAILED_LOGIN_ATTEMPTS            PASSWORD 10                         
+DEFAULT    COMPOSITE_LIMIT                  KERNEL   UNLIMITED                  
+DEFAULT    SESSIONS_PER_USER                KERNEL   UNLIMITED                  
+DEFAULT    CPU_PER_SESSION                  KERNEL   UNLIMITED                  
+DEFAULT    CPU_PER_CALL                     KERNEL   UNLIMITED                  
+DEFAULT    LOGICAL_READS_PER_SESSION        KERNEL   UNLIMITED                  
+DEFAULT    LOGICAL_READS_PER_CALL           KERNEL   UNLIMITED                  
+DEFAULT    IDLE_TIME                        KERNEL   UNLIMITED                  
+DEFAULT    CONNECT_TIME                     KERNEL   UNLIMITED                  
+DEFAULT    PRIVATE_SGA                      KERNEL   UNLIMITED                  
+DEFAULT    PASSWORD_LIFE_TIME               PASSWORD 180                        
+
+PROFILE    RESOURCE_NAME                    RESOURCE LIMIT                      
+---------- -------------------------------- -------- --------------------       
+DEFAULT    PASSWORD_REUSE_TIME              PASSWORD UNLIMITED                  
+DEFAULT    PASSWORD_REUSE_MAX               PASSWORD UNLIMITED                  
+DEFAULT    PASSWORD_VERIFY_FUNCTION         PASSWORD NULL                       
+DEFAULT    PASSWORD_LOCK_TIME               PASSWORD 1                          
+DEFAULT    PASSWORD_GRACE_TIME              PASSWORD 7                          
+DEFAULT    INACTIVE_ACCOUNT_TIME            PASSWORD 365                        
+DEFAULT    PASSWORD_ROLLOVER_TIME           PASSWORD 0                          
+
+18 rows selected.
+
+SQL> create profile my_profile limit
+  2  FAILED_LOGIN_ATTEMPTS 2
+  3  IDLE_TIME 1
+  4  SESSIONS_PER_USER 2;
+
+Profile created.
+
+SQL> alter user pawan profile my_profile;
+
+User altered.
+
+SQL> select username,profile from dba_users where username='PAWAN';
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+PAWAN      MY_PROFILE                                                           
+
+SQL> select profile,resource_name,resource_type , limit from dba_profiles where profile='MY_PROFILE';
+
+PROFILE    RESOURCE_NAME                    RESOURCE LIMIT                      
+---------- -------------------------------- -------- --------------------       
+MY_PROFILE SESSIONS_PER_USER                KERNEL   2                          
+MY_PROFILE IDLE_TIME                        KERNEL   1                          
+MY_PROFILE FAILED_LOGIN_ATTEMPTS            PASSWORD 2                          
+MY_PROFILE COMPOSITE_LIMIT                  KERNEL   DEFAULT                    
+MY_PROFILE CPU_PER_SESSION                  KERNEL   DEFAULT                    
+MY_PROFILE CPU_PER_CALL                     KERNEL   DEFAULT                    
+MY_PROFILE LOGICAL_READS_PER_SESSION        KERNEL   DEFAULT                    
+MY_PROFILE LOGICAL_READS_PER_CALL           KERNEL   DEFAULT                    
+MY_PROFILE CONNECT_TIME                     KERNEL   DEFAULT                    
+MY_PROFILE PRIVATE_SGA                      KERNEL   DEFAULT                    
+MY_PROFILE PASSWORD_LIFE_TIME               PASSWORD DEFAULT                    
+
+PROFILE    RESOURCE_NAME                    RESOURCE LIMIT                      
+---------- -------------------------------- -------- --------------------       
+MY_PROFILE PASSWORD_REUSE_TIME              PASSWORD DEFAULT                    
+MY_PROFILE PASSWORD_REUSE_MAX               PASSWORD DEFAULT                    
+MY_PROFILE PASSWORD_VERIFY_FUNCTION         PASSWORD DEFAULT                    
+MY_PROFILE PASSWORD_LOCK_TIME               PASSWORD DEFAULT                    
+MY_PROFILE PASSWORD_GRACE_TIME              PASSWORD DEFAULT                    
+MY_PROFILE INACTIVE_ACCOUNT_TIME            PASSWORD DEFAULT                    
+MY_PROFILE PASSWORD_ROLLOVER_TIME           PASSWORD DEFAULT                    
+
+18 rows selected.
+
+SQL> conn pawan/1234@localhost/xepdb1;
+ERROR:
+ORA-01017: invalid username/password; logon denied 
+
+
+Warning: You are no longer connected to ORACLE.
+SQL> conn pawan/1234@localhost/xepdb1;
+ERROR:
+ORA-01017: invalid username/password; logon denied 
+
+
+SQL> conn pawan/1234@localhost/xepdb1;
+ERROR:
+ORA-28000: The account is locked. 
+
+
+SQL> conn pawan/123@localhost/xepdb1;
+ERROR:
+ORA-28000: The account is locked. 
+
+
+SQL> conn sys as sysdba
+Connected.
+SQL> alter session set container=xepdb1;
+
+Session altered.
+
+SQL> alter user pawan account unlock;
+
+User altered.
+
+SQL> conn pawan/123@localhost/xepdb1;
+Connected.
+SQL> sho user;
+USER is "PAWAN"
+SQL> sho user;
+USER is "PAWAN"
+SQL> select tname from tab;
+select tname from tab
+*
+ERROR at line 1:
+ORA-02396: exceeded maximum idle time, please connect again 
+
+
+SQL> conn sys as sysdba
+Connected.
+SQL> alter session set container=xepdb1;
+
+Session altered.
+
+SQL> alter profile my_profile limit idle_time 05;
+
+Profile altered.
+
+SQL> alter profile my_profile limit idle_time 0.5;
+alter profile my_profile limit idle_time 0.5
+                                         *
+ERROR at line 1:
+ORA-02017: integer value required 
+
+
+SQL> alter profile my_profile limit idle_time 1/2;
+alter profile my_profile limit idle_time 1/2
+                                          *
+ERROR at line 1:
+ORA-02376: invalid or redundant resource 
+
+
+SQL> alter profile my_profile limit idle_time 2;
+
+Profile altered.
+
+SQL> select username,profile from dba_users where username='PAWAN';
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+PAWAN      MY_PROFILE                                                           
+
+SQL> drop profile my_profile;
+drop profile my_profile
+*
+ERROR at line 1:
+ORA-02382: profile MY_PROFILE has users assigned, cannot drop without CASCADE 
+
+
+SQL> drop profile my_profile cascade;
+
+Profile dropped.
+
+SQL> select username,profile from dba_users where username='PAWAN';
+
+USERNAME   PROFILE                                                              
+---------- ----------                                                           
+PAWAN      DEFAULT                                                              
+
+SQL> spool off;

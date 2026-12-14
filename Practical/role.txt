@@ -1,0 +1,249 @@
+SQL> --we will learn role today
+SQL> shwo user;
+SP2-0042: unknown command "shwo user" - rest of line ignored.
+SQL> sho user;
+USER is "SYS"
+SQL> sho con_name;
+
+CON_NAME                                                                        
+------------------------------                                                  
+CDB$ROOT                                                                        
+SQL> create role student;
+create role student
+            *
+ERROR at line 1:
+ORA-65096: invalid common user or role name 
+
+
+SQL> create role c##student;
+
+Role created.
+
+SQL> grant create session , create table to c##student;
+
+Grant succeeded.
+
+SQL> grant c##student to c##balen, c##pawan;
+
+Grant succeeded.
+
+SQL> --revoke the alerady given privilges;
+SQL> revoke create session, create table from c##balen;
+revoke create session, create table from c##balen
+*
+ERROR at line 1:
+ORA-01952: system privileges not granted to 'C##BALEN' 
+
+
+SQL> revoke create session from c##balen;
+
+Revoke succeeded.
+
+SQL> revoke create session from c##pawan
+  2  ;
+
+Revoke succeeded.
+
+SQL> revoke create table from c##pawan;
+revoke create table from c##pawan
+*
+ERROR at line 1:
+ORA-01952: system privileges not granted to 'C##PAWAN' 
+
+
+SQL> conn c##pawan/123
+Connected.
+SQL> desc user_role_privs;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ USERNAME                                           VARCHAR2(128)
+ GRANTED_ROLE                                       VARCHAR2(128)
+ ADMIN_OPTION                                       VARCHAR2(3)
+ DELEGATE_OPTION                                    VARCHAR2(3)
+ DEFAULT_ROLE                                       VARCHAR2(3)
+ OS_GRANTED                                         VARCHAR2(3)
+ COMMON                                             VARCHAR2(3)
+ INHERITED                                          VARCHAR2(3)
+
+SQL> column USERNAME form a10;
+SQL> column granted_role form a10;
+SQL> select username,granted_role from user_role_privs;
+
+USERNAME   GRANTED_RO                                                           
+---------- ----------                                                           
+C##PAWAN   C##STUDENT                                                           
+
+SQL> desc role_sys_privs;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ROLE                                               VARCHAR2(128)
+ PRIVILEGE                                          VARCHAR2(40)
+ ADMIN_OPTION                                       VARCHAR2(3)
+ COMMON                                             VARCHAR2(3)
+ INHERITED                                          VARCHAR2(3)
+
+SQL> column role for a10;
+SQL> set lines 120;
+SQL> select role,privilege from role_sys_privs;
+
+ROLE       PRIVILEGE                                                                                                    
+---------- ----------------------------------------                                                                     
+C##STUDENT CREATE TABLE                                                                                                 
+C##STUDENT CREATE SESSION                                                                                               
+
+SQL> create table test(id int);
+create table test(id int)
+             *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object 
+
+
+SQL> drop table test;
+
+Table dropped.
+
+SQL> drop table test1;
+
+Table dropped.
+
+SQL> create table test(id int);
+
+Table created.
+
+SQL> select tname from tab;
+
+TNAME                                                                                                                   
+------------------------------------------------------------------------------------------------------------------------
+BIN$80PVhCOPTl+epLtPzkDyKA==$0                                                                                          
+BIN$vpX9INU4T3m2Unc7S+Nuxw==$0                                                                                          
+TEST                                                                                                                    
+
+SQL> desc test;
+ Name                                                              Null?    Type
+ ----------------------------------------------------------------- -------- --------------------------------------------
+ ID                                                                         NUMBER(38)
+
+SQL> alter table test add name varchar2(20);
+
+Table altered.
+
+SQL> desc test;
+ Name                                                              Null?    Type
+ ----------------------------------------------------------------- -------- --------------------------------------------
+ ID                                                                         NUMBER(38)
+ NAME                                                                       VARCHAR2(20)
+
+SQL> create view test_v as select name from test;
+create view test_v as select name from test
+            *
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+SQL> conn sys as sysdba
+Connected.
+SQL> create role c##cr ;
+
+Role created.
+
+SQL> grant create view to c##Cr
+  2  ;
+
+Grant succeeded.
+
+SQL> grant c##cr to c##pawan;
+
+Grant succeeded.
+
+SQL> conn c##pawan/123
+Connected.
+SQL> create view test_v as select name from test;
+
+View created.
+
+SQL> select username,granted_role from user_role_privs;
+
+USERNAME   GRANTED_RO                                                                                                   
+---------- ----------                                                                                                   
+C##PAWAN   C##STUDENT                                                                                                   
+C##PAWAN   C##CR                                                                                                        
+
+SQL> conn sys as sysdba
+Connected.
+SQL> revoke c##cr from c##pawan;
+
+Revoke succeeded.
+
+SQL> drop view C##cr;
+drop view C##cr
+*
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> drop role C##cr;
+
+Role dropped.
+
+SQL> drop role C##student;
+
+Role dropped.
+
+SQL> conn c##pawan/123
+ERROR:
+ORA-01045: user C##PAWAN lacks CREATE SESSION privilege; logon denied 
+
+
+Warning: You are no longer connected to ORACLE.
+SQL> ---how to connect the pluggable database
+SQL> 
+SQL> conn sys as sysdba
+Connected.
+SQL> show con_name;
+
+CON_NAME                                                                                                                
+------------------------------                                                                                          
+CDB$ROOT                                                                                                                
+SQL> sho pdbs;
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED                                                         
+---------- ------------------------------ ---------- ----------                                                         
+         2 PDB$SEED                       READ ONLY  NO                                                                 
+         4 XEPDB1                         READ WRITE NO                                                                 
+SQL> show user;
+USER is "SYS"
+SQL> alter session set container=xepdb1;
+
+Session altered.
+
+SQL> show con_name;
+
+CON_NAME                                                                                                                
+------------------------------                                                                                          
+XEPDB1                                                                                                                  
+SQL> create user pawan identified by 123;
+
+User created.
+
+SQL> grant create session to pawan;
+
+Grant succeeded.
+
+SQL> conn pawan/123;
+ERROR:
+ORA-01017: invalid username/password; logon denied 
+
+
+Warning: You are no longer connected to ORACLE.
+SQL> conn pawan/123@localhost:1521/xepdb1;
+Connected.
+SQL> conn pawan/123@localhost/xepdb1;
+Connected.
+SQL> show con_name;
+
+CON_NAME                                                                                                                
+------------------------------                                                                                          
+XEPDB1                                                                                                                  
+SQL> show user;
+USER is "PAWAN"
+SQL> exit

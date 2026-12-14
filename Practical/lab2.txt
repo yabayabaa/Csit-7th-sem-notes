@@ -1,0 +1,158 @@
+SQL> --we will create users today
+SQL> sho user
+USER is "SYS"
+SQL> sho con_name;
+
+CON_NAME                                                                        
+------------------------------                                                  
+CDB$ROOT                                                                        
+SQL> create user c##ankit identified by 123;
+
+User created.
+
+SQL> select username,default_tablespace from dba_users where username='C##ANKIT';
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+DEFAULT_TABLESPACE                                                              
+------------------------------                                                  
+C##ANKIT                                                                        
+USERS                                                                           
+                                                                                
+
+SQL> column username for a20;
+SQL> /
+
+USERNAME             DEFAULT_TABLESPACE                                         
+-------------------- ------------------------------                             
+C##ANKIT             USERS                                                      
+
+SQL> alter user c##ankit default tablespace hr;
+alter user c##ankit default tablespace hr
+*
+ERROR at line 1:
+ORA-00959: tablespace 'HR' does not exist 
+
+
+SQL> conn c##ankit/123
+ERROR:
+ORA-01045: user C##ANKIT lacks CREATE SESSION privilege; logon denied 
+
+
+Warning: You are no longer connected to ORACLE.
+SQL> show user;
+USER is ""
+SQL> conn sys as sysdba
+Connected.
+SQL> show user;
+USER is "SYS"
+SQL> grant create session to c##ankit;
+
+Grant succeeded.
+
+SQL> conn c##ankit/123
+Connected.
+SQL> show user;
+USER is "C##ANKIT"
+SQL> create table student (id int primary key , name varchar2(20));
+create table student (id int primary key , name varchar2(20))
+*
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+SQL> conn sys as sysdba
+Connected.
+SQL> grant create table to c##ankit;
+
+Grant succeeded.
+
+SQL> conn c##ankit/123
+Connected.
+SQL> 
+SQL> create table student (id int primary key , name varchar2(20));
+
+Table created.
+
+SQL> desc student;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ID                                        NOT NULL NUMBER(38)
+ NAME                                               VARCHAR2(20)
+
+SQL> select * from student;
+
+no rows selected
+
+SQL> insert into student values (1,'RAM');
+insert into student values (1,'RAM')
+            *
+ERROR at line 1:
+ORA-01950: no privileges on tablespace 'USERS' 
+
+
+SQL> conn sys as sysdba
+Connected.
+SQL> alter user c##ankit quota 10M on users;
+
+User altered.
+
+SQL> conn c##ankit/123
+Connected.
+SQL> insert into student values (1,'RAM');
+
+1 row created.
+
+SQL> select * From student;
+
+        ID NAME                                                                 
+---------- --------------------                                                 
+         1 RAM                                                                  
+
+SQL> commit;
+
+Commit complete.
+
+SQL> insert into student values (1,'Hari');
+insert into student values (1,'Hari')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (C##ANKIT.SYS_C0010063) violated 
+
+
+SQL> insert into student values (2,'Hari');
+
+1 row created.
+
+SQL> select * From student;
+
+        ID NAME                                                                 
+---------- --------------------                                                 
+         1 RAM                                                                  
+         2 Hari                                                                 
+
+SQL> rollback;
+
+Rollback complete.
+
+SQL> select * From student;
+
+        ID NAME                                                                 
+---------- --------------------                                                 
+         1 RAM                                                                  
+
+SQL> commit;
+
+Commit complete.
+
+SQL> select * From student;
+
+        ID NAME                                                                 
+---------- --------------------                                                 
+         1 RAM                                                                  
+
+SQL> show user;
+USER is "C##ANKIT"
+SQL> shutdown immediate;
+ORA-01031: insufficient privileges
+SQL> exit

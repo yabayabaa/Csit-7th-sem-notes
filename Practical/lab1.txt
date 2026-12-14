@@ -1,0 +1,364 @@
+SQL> shwo user;
+SP2-0042: unknown command "shwo user" - rest of line ignored.
+SQL> show user;
+USER is "SYS"
+SQL> show con_name;
+
+CON_NAME                                                                        
+------------------------------                                                  
+CDB$ROOT                                                                        
+SQL> spool off;
+SQL> select name,open_mode from v$database;
+
+NAME      OPEN_MODE                                                             
+--------- --------------------                                                  
+XE        READ WRITE                                                            
+
+SQL> show pdbs;
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED                 
+---------- ------------------------------ ---------- ----------                 
+         2 PDB$SEED                       READ ONLY  NO                         
+         4 XEPDB1                         READ WRITE NO                         
+SQL> show parameter spfile;
+
+NAME                                 TYPE        VALUE                          
+------------------------------------ ----------- ------------------------------ 
+spfile                               string      C:\APP\YOGARAJ.JOSHI\PRODUCT\2 
+                                                 1C\DATABASE\SPFILEXE.ORA       
+SQL> create pfile from spfile;
+
+File created.
+
+SQL> desc v$controlfiles;
+ERROR:
+ORA-04043: object v$controlfiles does not exist 
+
+
+SQL> desc v$controlfile;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ STATUS                                             VARCHAR2(7)
+ NAME                                               VARCHAR2(513)
+ IS_RECOVERY_DEST_FILE                              VARCHAR2(3)
+ BLOCK_SIZE                                         NUMBER
+ FILE_SIZE_BLKS                                     NUMBER
+ CON_ID                                             NUMBER
+
+SQL> select name from v$controlfile;
+
+NAME                                                                            
+--------------------------------------------------------------------------------
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\CONTROL01.CTL                       
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\CONTROL02.CTL                       
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\CONTROLFILE\CONTROL03.CTL              
+
+SQL> desc v$logfile;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ GROUP#                                             NUMBER
+ STATUS                                             VARCHAR2(7)
+ TYPE                                               VARCHAR2(7)
+ MEMBER                                             VARCHAR2(513)
+ IS_RECOVERY_DEST_FILE                              VARCHAR2(3)
+ CON_ID                                             NUMBER
+
+SQL> select member from v$logfile;
+
+MEMBER                                                                          
+--------------------------------------------------------------------------------
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\REDO03.LOG                          
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\REDO02.LOG                          
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\REDO01.LOG                          
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\ONLINEREDO\REDO02_1.LOG                
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\ONLINEREDO\REDO03_1.LOG                
+
+SQL> desc v$log;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ GROUP#                                             NUMBER
+ THREAD#                                            NUMBER
+ SEQUENCE#                                          NUMBER
+ BYTES                                              NUMBER
+ BLOCKSIZE                                          NUMBER
+ MEMBERS                                            NUMBER
+ ARCHIVED                                           VARCHAR2(3)
+ STATUS                                             VARCHAR2(16)
+ FIRST_CHANGE#                                      NUMBER
+ FIRST_TIME                                         DATE
+ NEXT_CHANGE#                                       NUMBER
+ NEXT_TIME                                          DATE
+ CON_ID                                             NUMBER
+
+SQL> select group#,sequence#,members,status, bytes/1024/1024 as sizeinMB from v$log;
+
+    GROUP#  SEQUENCE#    MEMBERS STATUS             SIZEINMB                    
+---------- ---------- ---------- ---------------- ----------                    
+         1        249          1 INACTIVE                200                    
+         2        250          2 CURRENT                 200                    
+         3        248          2 INACTIVE                200                    
+
+SQL> alter system switch logfile;
+
+System altered.
+
+SQL> select group#,sequence#,members,status, bytes/1024/1024 as sizeinMB from v$log;
+
+    GROUP#  SEQUENCE#    MEMBERS STATUS             SIZEINMB                    
+---------- ---------- ---------- ---------------- ----------                    
+         1        249          1 INACTIVE                200                    
+         2        250          2 ACTIVE                  200                    
+         3        251          2 CURRENT                 200                    
+
+SQL> alter system switch logfile;
+
+System altered.
+
+SQL> select group#,sequence#,members,status, bytes/1024/1024 as sizeinMB from v$log;
+
+    GROUP#  SEQUENCE#    MEMBERS STATUS             SIZEINMB                    
+---------- ---------- ---------- ---------------- ----------                    
+         1        252          1 CURRENT                 200                    
+         2        250          2 ACTIVE                  200                    
+         3        251          2 ACTIVE                  200                    
+
+SQL> alter system checkpoint;
+
+System altered.
+
+SQL> select group#,sequence#,members,status, bytes/1024/1024 as sizeinMB from v$log;
+
+    GROUP#  SEQUENCE#    MEMBERS STATUS             SIZEINMB                    
+---------- ---------- ---------- ---------------- ----------                    
+         1        252          1 CURRENT                 200                    
+         2        250          2 INACTIVE                200                    
+         3        251          2 INACTIVE                200                    
+
+SQL> archive log list;
+Database log mode              No Archive Mode
+Automatic archival             Disabled
+Archive destination            USE_DB_RECOVERY_FILE_DEST
+Oldest online log sequence     250
+Current log sequence           252
+SQL> desc dba_data_files;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ FILE_NAME                                          VARCHAR2(513)
+ FILE_ID                                            NUMBER
+ TABLESPACE_NAME                                    VARCHAR2(30)
+ BYTES                                              NUMBER
+ BLOCKS                                             NUMBER
+ STATUS                                             VARCHAR2(9)
+ RELATIVE_FNO                                       NUMBER
+ AUTOEXTENSIBLE                                     VARCHAR2(3)
+ MAXBYTES                                           NUMBER
+ MAXBLOCKS                                          NUMBER
+ INCREMENT_BY                                       NUMBER
+ USER_BYTES                                         NUMBER
+ USER_BLOCKS                                        NUMBER
+ ONLINE_STATUS                                      VARCHAR2(7)
+ LOST_WRITE_PROTECT                                 VARCHAR2(7)
+
+SQL> show con_name;
+
+CON_NAME                                                                        
+------------------------------                                                  
+CDB$ROOT                                                                        
+SQL> select file_name,tablespace_name,bytes/1024/1024 from dba_data_files;
+
+FILE_NAME                                                                       
+--------------------------------------------------------------------------------
+TABLESPACE_NAME                BYTES/1024/1024                                  
+------------------------------ ---------------                                  
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\USERS01.DBF                         
+USERS                                       50                                  
+                                                                                
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\UNDOTBS01.DBF                       
+UNDOTBS1                                   115                                  
+                                                                                
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSTEM01.DBF                        
+SYSTEM                                    1370                                  
+                                                                                
+
+FILE_NAME                                                                       
+--------------------------------------------------------------------------------
+TABLESPACE_NAME                BYTES/1024/1024                                  
+------------------------------ ---------------                                  
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSAUX01.DBF                        
+SYSAUX                                    1250                                  
+                                                                                
+
+SQL> set linesize 120;
+SQL> colum file_name format a70;
+SQL> /
+
+FILE_NAME                                                              TABLESPACE_NAME                BYTES/1024/1024   
+---------------------------------------------------------------------- ------------------------------ ---------------   
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\USERS01.DBF                USERS                                       50   
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\UNDOTBS01.DBF              UNDOTBS1                                   115   
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSTEM01.DBF               SYSTEM                                    1370   
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSAUX01.DBF               SYSAUX                                    1250   
+
+SQL> colum tablespace_name format a10;
+SQL> /
+
+FILE_NAME                                                              TABLESPACE BYTES/1024/1024                       
+---------------------------------------------------------------------- ---------- ---------------                       
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\USERS01.DBF                USERS                   50                       
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\UNDOTBS01.DBF              UNDOTBS1               115                       
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSTEM01.DBF               SYSTEM                1370                       
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSAUX01.DBF               SYSAUX                1250                       
+
+SQL> select file_name,tablespace_name,bytes/1024/1024 sizeinMB from dba_data_files;
+
+FILE_NAME                                                              TABLESPACE   SIZEINMB                            
+---------------------------------------------------------------------- ---------- ----------                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\USERS01.DBF                USERS              50                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\UNDOTBS01.DBF              UNDOTBS1          115                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSTEM01.DBF               SYSTEM           1370                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSAUX01.DBF               SYSAUX           1250                            
+
+SQL> select file_name,tablespace_name,bytes/1024/1024 sizeinMB from dba_temp_files;
+
+FILE_NAME                                                              TABLESPACE   SIZEINMB                            
+---------------------------------------------------------------------- ---------- ----------                            
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\TEMP01.DBF                 TEMP               32                            
+
+SQL> desc v$tablespace;
+ Name                                                              Null?    Type
+ ----------------------------------------------------------------- -------- --------------------------------------------
+ TS#                                                                        NUMBER
+ NAME                                                                       VARCHAR2(30)
+ INCLUDED_IN_DATABASE_BACKUP                                                VARCHAR2(3)
+ BIGFILE                                                                    VARCHAR2(3)
+ FLASHBACK_ON                                                               VARCHAR2(3)
+ ENCRYPT_IN_BACKUP                                                          VARCHAR2(3)
+ CON_ID                                                                     NUMBER
+
+SQL> select name , con_id from v$tabspace order vt con_id;
+select name , con_id from v$tabspace order vt con_id
+                                           *
+ERROR at line 1:
+ORA-00924: missing BY keyword 
+
+
+SQL> select name , con_id from v$tabspace order by con_id;
+select name , con_id from v$tabspace order by con_id
+                          *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> select name , con_id from v$tablespace order by con_id;
+
+NAME                               CON_ID                                                                               
+------------------------------ ----------                                                                               
+SYSAUX                                  1                                                                               
+SYSTEM                                  1                                                                               
+UNDOTBS1                                1                                                                               
+USERS                                   1                                                                               
+TEMP                                    1                                                                               
+SYSTEM                                  2                                                                               
+SYSAUX                                  2                                                                               
+TEMP                                    2                                                                               
+UNDOTBS1                                2                                                                               
+SYSTEM                                  4                                                                               
+SYSAUX                                  4                                                                               
+
+NAME                               CON_ID                                                                               
+------------------------------ ----------                                                                               
+TEMP                                    4                                                                               
+UNDOTBS1                                4                                                                               
+USERS                                   4                                                                               
+
+14 rows selected.
+
+SQL> show pdbs;
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED                                                         
+---------- ------------------------------ ---------- ----------                                                         
+         2 PDB$SEED                       READ ONLY  NO                                                                 
+         4 XEPDB1                         READ WRITE NO                                                                 
+SQL> desc v$datafiles;
+ERROR:
+ORA-04043: object v$datafiles does not exist 
+
+
+SQL> desc v$datafile;
+ Name                                                              Null?    Type
+ ----------------------------------------------------------------- -------- --------------------------------------------
+ FILE#                                                                      NUMBER
+ CREATION_CHANGE#                                                           NUMBER
+ CREATION_TIME                                                              DATE
+ TS#                                                                        NUMBER
+ RFILE#                                                                     NUMBER
+ STATUS                                                                     VARCHAR2(7)
+ ENABLED                                                                    VARCHAR2(10)
+ CHECKPOINT_CHANGE#                                                         NUMBER
+ CHECKPOINT_TIME                                                            DATE
+ UNRECOVERABLE_CHANGE#                                                      NUMBER
+ UNRECOVERABLE_TIME                                                         DATE
+ LAST_CHANGE#                                                               NUMBER
+ LAST_TIME                                                                  DATE
+ OFFLINE_CHANGE#                                                            NUMBER
+ ONLINE_CHANGE#                                                             NUMBER
+ ONLINE_TIME                                                                DATE
+ BYTES                                                                      NUMBER
+ BLOCKS                                                                     NUMBER
+ CREATE_BYTES                                                               NUMBER
+ BLOCK_SIZE                                                                 NUMBER
+ NAME                                                                       VARCHAR2(513)
+ PLUGGED_IN                                                                 NUMBER
+ BLOCK1_OFFSET                                                              NUMBER
+ AUX_NAME                                                                   VARCHAR2(513)
+ FIRST_NONLOGGED_SCN                                                        NUMBER
+ FIRST_NONLOGGED_TIME                                                       DATE
+ FOREIGN_DBID                                                               NUMBER
+ FOREIGN_CREATION_CHANGE#                                                   NUMBER
+ FOREIGN_CREATION_TIME                                                      DATE
+ PLUGGED_READONLY                                                           VARCHAR2(3)
+ PLUGIN_CHANGE#                                                             NUMBER
+ PLUGIN_RESETLOGS_CHANGE#                                                   NUMBER
+ PLUGIN_RESETLOGS_TIME                                                      DATE
+ CON_ID                                                                     NUMBER
+
+SQL> column name format a60;
+SQL> select name,con_id from v$datafile order by con_id;
+
+NAME                                                             CON_ID                                                 
+------------------------------------------------------------ ----------                                                 
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSTEM01.DBF              1                                                 
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSAUX01.DBF              1                                                 
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\UNDOTBS01.DBF             1                                                 
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\USERS01.DBF               1                                                 
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\PDBSEED\SYSAUX01          2                                                 
+.DBF                                                                                                                    
+                                                                                                                        
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\PDBSEED\UNDOTBS0          2                                                 
+1.DBF                                                                                                                   
+                                                                                                                        
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\PDBSEED\SYSTEM01          2                                                 
+
+NAME                                                             CON_ID                                                 
+------------------------------------------------------------ ----------                                                 
+.DBF                                                                                                                    
+                                                                                                                        
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE4          4                                                 
+1C09804F673E5910009\DATAFILE\USERS02.DBF                                                                                
+                                                                                                                        
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE4          4                                                 
+1C09804F673E5910009\DATAFILE\O1_MF_SYSTEM_LSYP6W2R_.DBF                                                                 
+                                                                                                                        
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE4          4                                                 
+1C09804F673E5910009\DATAFILE\O1_MF_SYSAUX_LSYP6W2Y_.DBF                                                                 
+                                                                                                                        
+
+NAME                                                             CON_ID                                                 
+------------------------------------------------------------ ----------                                                 
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE4          4                                                 
+1C09804F673E5910009\DATAFILE\O1_MF_UNDOTBS1_LSYP6W31_.DBF                                                               
+                                                                                                                        
+
+11 rows selected.
+
+SQL> spool off;

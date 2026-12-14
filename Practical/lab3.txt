@@ -1,0 +1,117 @@
+SQL> select * from student;
+select * from student
+              *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> select * from c##ankit.student;
+
+        ID NAME                                                                 
+---------- --------------------                                                 
+         1 RAM                                                                  
+
+SQL> select * from c##ankit.student;
+
+        ID NAME                                                                 
+---------- --------------------                                                 
+         1 RAM                                                                  
+         2 Hari                                                                 
+
+SQL> select * from c##ankit.student;
+
+        ID NAME                                                                 
+---------- --------------------                                                 
+         1 RAM                                                                  
+         2 Hari                                                                 
+
+SQL> shutdown transactional;
+Database closed.
+Database dismounted.
+ORACLE instance shut down.
+SQL> startup nomount;
+ORACLE instance started.
+
+Total System Global Area 1610609432 bytes                                       
+Fixed Size                  9855768 bytes                                       
+Variable Size            1056964608 bytes                                       
+Database Buffers          536870912 bytes                                       
+Redo Buffers                6918144 bytes                                       
+SQL> select status from v$instance;
+
+STATUS                                                                          
+------------                                                                    
+STARTED                                                                         
+
+SQL> alter database mount;
+
+Database altered.
+
+SQL> select status from v$instance;
+
+STATUS                                                                          
+------------                                                                    
+MOUNTED                                                                         
+
+SQL> alter database open;
+
+Database altered.
+
+SQL> select status from v$instance;
+
+STATUS                                                                          
+------------                                                                    
+OPEN                                                                            
+
+SQL> select * from c##ankit.student;
+
+        ID NAME                                                                 
+---------- --------------------                                                 
+         1 RAM                                                                  
+         2 Hari                                                                 
+         3 shyam                                                                
+
+SQL> shu immediate;
+Database closed.
+Database dismounted.
+ORACLE instance shut down.
+SQL> startup mount;
+ORACLE instance started.
+
+Total System Global Area 1610609432 bytes                                       
+Fixed Size                  9855768 bytes                                       
+Variable Size            1056964608 bytes                                       
+Database Buffers          536870912 bytes                                       
+Redo Buffers                6918144 bytes                                       
+Database mounted.
+SQL> select status from v$instance;
+
+STATUS                                                                          
+------------                                                                    
+MOUNTED                                                                         
+
+SQL> alter database open;
+
+Database altered.
+
+SQL> select * from c##ankit.student;
+
+        ID NAME                                                                 
+---------- --------------------                                                 
+         1 RAM                                                                  
+         2 Hari                                                                 
+         3 shyam                                                                
+
+SQL> shutdown abort;
+ORACLE instance shut down.
+SQL> startup;
+ORACLE instance started.
+
+Total System Global Area 1610609432 bytes                                       
+Fixed Size                  9855768 bytes                                       
+Variable Size            1056964608 bytes                                       
+Database Buffers          536870912 bytes                                       
+Redo Buffers                6918144 bytes                                       
+Database mounted.
+Database opened.
+SQL> exit

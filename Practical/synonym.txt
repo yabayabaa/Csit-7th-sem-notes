@@ -1,0 +1,164 @@
+SQL> sho user;
+USER is "C##ANKIT"
+SQL> create public synonym std for student;
+create public synonym std for student
+*
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+SQL> conn sys as sysdba
+Connected.
+SQL> grant create public synonym to c##ankit;
+
+Grant succeeded.
+
+SQL> grant create synonym to c##ankit,c##balen;
+
+Grant succeeded.
+
+SQL> conn c##ankit/123
+Connected.
+SQL> create public synonym std for student;
+create public synonym std for student
+                      *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object 
+
+
+SQL> create public synonym stud for student;
+
+Synonym created.
+
+SQL> grant select on stud to c##balen;
+
+Grant succeeded.
+
+SQL> conn c##balen/123
+ERROR:
+ORA-01045: user C##BALEN lacks CREATE SESSION privilege; logon denied 
+
+
+Warning: You are no longer connected to ORACLE.
+SQL> conn sys as sysdba
+Connected.
+SQL> grant create session to c##balen;
+
+Grant succeeded.
+
+SQL> conn c##balen/123
+Connected.
+SQL> select * from stud;
+
+        ID NAME                    DEPT_ID                                      
+---------- -------------------- ----------                                      
+         1 RAM                           3                                      
+         2 Hari                          1                                      
+         3 shyam                         1                                      
+         4 Sita                          2                                      
+
+SQL> select * from student;
+select * from student
+              *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> select * from c##ankit.student;
+
+        ID NAME                    DEPT_ID                                      
+---------- -------------------- ----------                                      
+         1 RAM                           3                                      
+         2 Hari                          1                                      
+         3 shyam                         1                                      
+         4 Sita                          2                                      
+
+SQL> select * from stud;
+
+        ID NAME                    DEPT_ID                                      
+---------- -------------------- ----------                                      
+         1 RAM                           3                                      
+         2 Hari                          1                                      
+         3 shyam                         1                                      
+         4 Sita                          2                                      
+
+SQL> conn c##ankit/123
+Connected.
+SQL> select * from stud;
+
+        ID NAME                    DEPT_ID                                      
+---------- -------------------- ----------                                      
+         1 RAM                           3                                      
+         2 Hari                          1                                      
+         3 shyam                         1                                      
+         4 Sita                          2                                      
+
+SQL> inser into stud values(5,'Sagar',4);
+SP2-0734: unknown command beginning "inser into..." - rest of line ignored.
+SQL> insert into stud values(5,'Sagar',4);
+insert into stud values(5,'Sagar',4)
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (C##ANKIT.FK_DEPT) violated - parent key not 
+found 
+
+
+SQL> insert into stud values(5,'Sagar',3);
+
+1 row created.
+
+SQL> commit;
+
+Commit complete.
+
+SQL> select * from stud;
+
+        ID NAME                    DEPT_ID                                      
+---------- -------------------- ----------                                      
+         1 RAM                           3                                      
+         5 Sagar                         3                                      
+         2 Hari                          1                                      
+         3 shyam                         1                                      
+         4 Sita                          2                                      
+
+SQL> grant select on department to c##balen;
+
+Grant succeeded.
+
+SQL> conn c##balen/123
+Connected.
+SQL> select * from c##ankit.department;;
+select * from c##ankit.department;
+                                 *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> select * from c##ankit.department;
+
+        ID NAME                                                                 
+---------- --------------------                                                 
+         1 IT                                                                   
+         2 MGMT                                                                 
+         3 LAW                                                                  
+
+SQL> select * from department;
+select * from department
+              *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> create synonym department for c##ankit.department;
+
+Synonym created.
+
+SQL> select * from department;
+
+        ID NAME                                                                 
+---------- --------------------                                                 
+         1 IT                                                                   
+         2 MGMT                                                                 
+         3 LAW                                                                  
+
+SQL> spool off;

@@ -1,0 +1,391 @@
+SQL> DECLARE
+  2  A INT :=5;
+  3  B INT :=6;
+  4  BEGIN
+  5  IF A>B THEN
+  6  DBMS_OUTPUT.PUT_LINE('A IS GREATER');
+  7  ELSIF A=B
+  8  DBMS_OUTPUT.PUT_LINE('A AND B ARE EQUAL');
+  9  
+ 10  ELSE
+ 11  DBMS_OUTPUT.PUT_LINE('B IS GREATER');
+ 12  END;
+ 13  /
+DBMS_OUTPUT.PUT_LINE('A AND B ARE EQUAL');
+*
+ERROR at line 8:
+ORA-06550: line 8, column 1: 
+PLS-00103: Encountered the symbol "DBMS_OUTPUT" when expecting one of the 
+following: 
+. ( * @ % & - + / at mod remainder rem then 
+<an exponent (**)> and or || multiset 
+The symbol "." was substituted for "DBMS_OUTPUT" to continue. 
+ORA-06550: line 8, column 42: 
+PLS-00103: Encountered the symbol ";" when expecting one of the following: 
+. ( * % & - + / at mod remainder rem then <an exponent (**)> 
+and or || multiset 
+
+
+SQL> DECLARE
+  2  A INT :=5;
+  3  B INT :=6;
+  4  BEGIN
+  5  IF A>B THEN
+  6  DBMS_OUTPUT.PUT_LINE('A IS GREATER');
+  7  ELSIF A=B THEN
+  8  DBMS_OUTPUT.PUT_LINE('A AND B ARE EQUAL');
+  9  
+ 10  ELSE
+ 11  DBMS_OUTPUT.PUT_LINE('B IS GREATER');
+ 12  END;
+ 13  /
+END;
+   *
+ERROR at line 12:
+ORA-06550: line 12, column 4: 
+PLS-00103: Encountered the symbol ";" when expecting one of the following: 
+if 
+
+
+SQL> DECLARE
+  2  A INT :=5;
+  3  B INT :=6;
+  4  BEGIN
+  5  IF A>B THEN
+  6  DBMS_OUTPUT.PUT_LINE('A IS GREATER');
+  7  ELSIF A=B THEN
+  8  DBMS_OUTPUT.PUT_LINE('A AND B ARE EQUAL');
+  9  
+ 10  ELSE
+ 11  DBMS_OUTPUT.PUT_LINE('B IS GREATER');
+ 12  END IF;
+ 13  END;
+ 14  /
+B IS GREATER                                                                    
+
+PL/SQL procedure successfully completed.
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  DECLARE
+  2  A INT :=5;
+  3  B INT :=5;
+  4  BEGIN
+  5  IF A>B THEN
+  6  DBMS_OUTPUT.PUT_LINE('A IS GREATER');
+  7  ELSIF A=B THEN
+  8  DBMS_OUTPUT.PUT_LINE('A AND B ARE EQUAL');
+  9  ELSE
+ 10  DBMS_OUTPUT.PUT_LINE('B IS GREATER');
+ 11  END IF;
+ 12* END;
+ 13  /
+A AND B ARE EQUAL                                                               
+
+PL/SQL procedure successfully completed.
+
+SQL> DECLARE
+  2  I INT:=1;
+  3  BEGIN
+  4  WHILE I<=5 LOOP
+  5  DBMS_OUTPUT.PUT_LINE('HI ANKIT');
+  6  I++;
+  7  END LOOP;
+  8  
+  9  END;
+ 10  /
+I++;
+ *
+ERROR at line 6:
+ORA-06550: line 6, column 2: 
+PLS-00103: Encountered the symbol "+" when expecting one of the following: 
+:= . ( @ % ; 
+
+
+SQL> DECLARE
+  2  I INT:=1;
+  3  BEGIN
+  4  WHILE I<=5 LOOP
+  5  DBMS_OUTPUT.PUT_LINE('HI ANKIT');
+  6  I:=I+1;
+  7  END LOOP;
+  8  
+  9  END;
+ 10  /
+HI ANKIT                                                                        
+HI ANKIT                                                                        
+HI ANKIT                                                                        
+HI ANKIT                                                                        
+HI ANKIT                                                                        
+
+PL/SQL procedure successfully completed.
+
+SQL> DECLARE
+  2  I INT:=1;
+  3  BEGIN
+  4  LOOP
+  5  DBMS_OUTPUT.PUT_LINE('HI ANKIT');
+  6  I:=I+1;
+  7  EXIT WHEN (I>5);
+  8  END LOOP;
+  9  
+ 10  END;
+ 11  /
+HI ANKIT                                                                        
+HI ANKIT                                                                        
+HI ANKIT                                                                        
+HI ANKIT                                                                        
+HI ANKIT                                                                        
+
+PL/SQL procedure successfully completed.
+
+SQL> END
+SP2-0042: unknown command "END" - rest of line ignored.
+SQL> ED
+Wrote file afiedt.buf
+
+  1  DECLARE
+  2  I INT:=10;
+  3  BEGIN
+  4  LOOP
+  5  DBMS_OUTPUT.PUT_LINE('HI ANKIT');
+  6  I:=I+1;
+  7  EXIT WHEN (I>5);
+  8  END LOOP;
+  9* END;
+ 10  /
+HI ANKIT                                                                        
+
+PL/SQL procedure successfully completed.
+
+SQL> BEGIN
+  2  FOR I=1..5 LOOP
+  3  DBMS_OUTPUT.PUT_LINE('HI ANKIT');
+  4  END LOOP;
+  5  
+  6  END;
+  7  /
+FOR I=1..5 LOOP
+     *
+ERROR at line 2:
+ORA-06550: line 2, column 6: 
+PLS-00103: Encountered the symbol "=" when expecting one of the following: 
+, in <an identifier> <a double-quoted delimited-identifier> 
+table columns long double ref char standard time timestamp 
+interval date MUTABLE_ IMMUTABLE_ binary national character 
+nchar 
+The symbol "in was inserted before "=" to continue. 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  BEGIN
+  2  FOR 1..5 LOOP
+  3  DBMS_OUTPUT.PUT_LINE('HI ANKIT');
+  4  END LOOP;
+  5* END;
+  6  /
+FOR 1..5 LOOP
+    *
+ERROR at line 2:
+ORA-06550: line 2, column 5: 
+PLS-00103: Encountered the symbol "1" when expecting one of the following: 
+<an identifier> <a double-quoted delimited-identifier> 
+ORA-06550: line 5, column 1: 
+PLS-00103: Encountered the symbol "END"  
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  BEGIN
+  2  FOR I:=1..5 LOOP
+  3  DBMS_OUTPUT.PUT_LINE('HI ANKIT');
+  4  END LOOP;
+  5* END;
+SQL> /
+FOR I:=1..5 LOOP
+     *
+ERROR at line 2:
+ORA-06550: line 2, column 6: 
+PLS-00103: Encountered the symbol "=" when expecting one of the following: 
+, in <an identifier> <a double-quoted delimited-identifier> 
+table columns long double ref char standard time timestamp 
+interval date MUTABLE_ IMMUTABLE_ binary national character 
+nchar 
+The symbol "in was inserted before "=" to continue. 
+
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  BEGIN
+  2  FOR I IN 1..5 LOOP
+  3  DBMS_OUTPUT.PUT_LINE('HI ANKIT');
+  4  END LOOP;
+  5* END;
+SQL> /
+HI ANKIT                                                                        
+HI ANKIT                                                                        
+HI ANKIT                                                                        
+HI ANKIT                                                                        
+HI ANKIT                                                                        
+
+PL/SQL procedure successfully completed.
+
+SQL> SELECT * FROM STUDENT;
+
+        ID NAME                    DEPT_ID                                      
+---------- -------------------- ----------                                      
+         1 RAM                           3                                      
+         5 Yoga                          3                                      
+         2 Hari                          1                                      
+         3 shyam                         1                                      
+         4 Sita                          2                                      
+
+SQL> SELECT * FROM STUDENT order by 1;
+
+        ID NAME                    DEPT_ID                                      
+---------- -------------------- ----------                                      
+         1 RAM                           3                                      
+         2 Hari                          1                                      
+         3 shyam                         1                                      
+         4 Sita                          2                                      
+         5 Yoga                          3                                      
+
+SQL> 
+SQL> declare
+  2  v_record student%rowtype;
+  3  begin
+  4  select * into v_record from student where dept_id=2;
+  5  dbms_output.put_line('Name='||v_record.name||' and id= '||v_record.id);
+  6  end;
+  7  /
+Name=Sita and id= 4                                                             
+
+PL/SQL procedure successfully completed.
+
+SQL> select * from department;
+
+        ID NAME                                                                 
+---------- --------------------                                                 
+         1 IT                                                                   
+         2 MGMT                                                                 
+         3 LAW                                                                  
+
+SQL> declare
+  2  v_record student%rowtype;
+  3  dept_name department.name%type;
+  4  begin
+  5  select * into v_record from student where dept_id=2;
+  6  dbms_output.put_line('Name='||v_record.name||' and id= '||v_record.id);
+  7  select name into dept_name from department where id=2;
+  8  dbms_output.put_line('Department= '||dept_name);
+  9  end;
+ 10  /
+Name=Sita and id= 4                                                             
+Department= MGMT                                                                
+
+PL/SQL procedure successfully completed.
+
+SQL> declare
+  2  v_record student%rowtype;
+  3  dept_name department.name%type;
+  4  begin
+  5  select * into v_record from student where dept_id=1;
+  6  dbms_output.put_line('Name='||v_record.name||' and id= '||v_record.id);
+  7  select name into dept_name from department where id=2;
+  8  dbms_output.put_line('Department= '||dept_name);
+  9  end;
+ 10  /
+declare
+*
+ERROR at line 1:
+ORA-01422: exact fetch returns more than requested number of rows 
+ORA-06512: at line 5 
+
+
+SQL> select * from student where dept_id=1;
+
+        ID NAME                    DEPT_ID                                      
+---------- -------------------- ----------                                      
+         2 Hari                          1                                      
+         3 shyam                         1                                      
+
+SQL> declare
+  2  cursor std_cur is select * from student where dept_id=1;
+  3  v_record std_cur%rowtype;
+  4  dept_name department.name%type;
+  5  begin
+  6  open std_cur;
+  7  fetch std_cur into v_record;
+  8  while std_cur%found loop
+  9  dbms_output.put_line('Name='||v_record.name||' and id= '||v_record.id);
+ 10  fetch std_cur into v_record;
+ 11  select name into dept_name from department where id=1;
+ 12  dbms_output.put_line('Department= '||dept_name);
+ 13  end loop;
+ 14  close std_cur;
+ 15  end;
+ 16  /
+Name=Hari and id= 2                                                             
+Department= IT                                                                  
+Name=shyam and id= 3                                                            
+Department= IT                                                                  
+
+PL/SQL procedure successfully completed.
+
+SQL> declare
+  2  cursor std_cur is select * from student where dept_id=1;
+  3  v_record std_cur%rowtype;
+  4  dept_name department.name%type;
+  5  begin
+  6  open std_cur;
+  7  fetch std_cur into v_record;
+  8  while std_cur%found loop
+  9  dbms_output.put_line('Name='||v_record.name||' and id= '||v_record.id);
+ 10  fetch std_cur into v_record;
+ 11  select name into dept_name from department where id=1;
+ 12  dbms_output.put_line('Department= '||dept_name);
+ 13  dbms_output.put_line('***************************************');
+ 14  end loop;
+ 15  close std_cur;
+ 16  end;
+ 17  /
+Name=Hari and id= 2                                                             
+Department= IT                                                                  
+***************************************                                         
+Name=shyam and id= 3                                                            
+Department= IT                                                                  
+***************************************                                         
+
+PL/SQL procedure successfully completed.
+
+SQL> declare
+  2  cursor std_cur is select * from student where dept_id=1;
+  3  
+  4  dept_name department.name%type;
+  5  begin
+  6  
+  7  for v_record in std_cur loop
+  8  dbms_output.put_line('Name='||v_record.name||' and id= '||v_record.id);
+  9  
+ 10  select name into dept_name from department where id=1;
+ 11  dbms_output.put_line('Department= '||dept_name);
+ 12  dbms_output.put_line('***************************************');
+ 13  end loop;
+ 14  
+ 15  end;
+ 16  /
+Name=Hari and id= 2                                                             
+Department= IT                                                                  
+***************************************                                         
+Name=shyam and id= 3                                                            
+Department= IT                                                                  
+***************************************                                         
+
+PL/SQL procedure successfully completed.
+
+SQL> spool off;

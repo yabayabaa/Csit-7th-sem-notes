@@ -1,0 +1,169 @@
+SQL> grant create view to c##ankit;
+
+Grant succeeded.
+
+SQL> conn c##ankit/123
+Connected.
+SQL> select tname from tab;
+
+TNAME                                                                                                                   
+------------------------------------------------------------------------------------------------------------------------
+STUDENT                                                                                                                 
+
+SQL> select * from student;
+
+        ID NAME                                                                                                         
+---------- --------------------                                                                                         
+         1 RAM                                                                                                          
+         2 Hari                                                                                                         
+         3 shyam                                                                                                        
+         4 Sita                                                                                                         
+
+SQL> alter table student add dept_id int;
+
+Table altered.
+
+SQL> select * from student;
+
+        ID NAME                    DEPT_ID                                                                              
+---------- -------------------- ----------                                                                              
+         1 RAM                                                                                                          
+         2 Hari                                                                                                         
+         3 shyam                                                                                                        
+         4 Sita                                                                                                         
+
+SQL> create table department (id int primary key, name varchar2(20));
+
+Table created.
+
+SQL> insert into department values (1,'IT');
+
+1 row created.
+
+SQL> insert into department values (2,'MGMT');
+
+1 row created.
+
+SQL> insert into department values (3,'LAW');
+
+1 row created.
+
+SQL> commit;
+
+Commit complete.
+
+SQL> select * from department;
+
+        ID NAME                                                                                                         
+---------- --------------------                                                                                         
+         1 IT                                                                                                           
+         2 MGMT                                                                                                         
+         3 LAW                                                                                                          
+
+SQL> desc student;
+ Name                                                              Null?    Type
+ ----------------------------------------------------------------- -------- --------------------------------------------
+ ID                                                                NOT NULL NUMBER(38)
+ NAME                                                                       VARCHAR2(20)
+ DEPT_ID                                                                    NUMBER(38)
+
+SQL> alter table student add constraints fk_dept foreign key (dept_id) references department(id);
+
+Table altered.
+
+SQL> update table student set dept=1 where id in(2,3);
+update table student set dept=1 where id in(2,3)
+       *
+ERROR at line 1:
+ORA-00903: invalid table name 
+
+
+SQL> update student set dept=1 where id in(2,3);
+update student set dept=1 where id in(2,3)
+                   *
+ERROR at line 1:
+ORA-00904: "DEPT": invalid identifier 
+
+
+SQL> update student set dept_id=1 where id in(2,3);
+
+2 rows updated.
+
+SQL> select * from student;
+
+        ID NAME                    DEPT_ID                                                                              
+---------- -------------------- ----------                                                                              
+         1 RAM                                                                                                          
+         2 Hari                          1                                                                              
+         3 shyam                         1                                                                              
+         4 Sita                                                                                                         
+
+SQL> update student set dept=3 where id in(1);
+update student set dept=3 where id in(1)
+                   *
+ERROR at line 1:
+ORA-00904: "DEPT": invalid identifier 
+
+
+SQL> update student set dept_id=3 where id in(1);
+
+1 row updated.
+
+SQL> update student set dept_id=4 where id in(4);
+update student set dept_id=4 where id in(4)
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (C##ANKIT.FK_DEPT) violated - parent key not found 
+
+
+SQL> update student set dept_id=2 where id in(4);
+
+1 row updated.
+
+SQL> commit;
+
+Commit complete.
+
+SQL> select * from student;
+
+        ID NAME                    DEPT_ID                                                                              
+---------- -------------------- ----------                                                                              
+         1 RAM                           3                                                                              
+         2 Hari                          1                                                                              
+         3 shyam                         1                                                                              
+         4 Sita                          2                                                                              
+
+SQL> select s.name as student_name,d.name as dept_name from student s join department d on s.dept_id=d.id;
+
+STUDENT_NAME         DEPT_NAME                                                                                          
+-------------------- --------------------                                                                               
+RAM                  LAW                                                                                                
+Hari                 IT                                                                                                 
+shyam                IT                                                                                                 
+Sita                 MGMT                                                                                               
+
+SQL> create view std_dept as select s.name as student_name,d.name as dept_name from student s join department d on s.dept_id=d.id;
+
+View created.
+
+SQL> select * from std_dept;
+
+STUDENT_NAME         DEPT_NAME                                                                                          
+-------------------- --------------------                                                                               
+RAM                  LAW                                                                                                
+Hari                 IT                                                                                                 
+shyam                IT                                                                                                 
+Sita                 MGMT                                                                                               
+
+SQL> create view std_dept_1 as select s.name as student_name,d.name as dept_name from student s join department d on s.dept_id=d.id and d.id=1;
+
+View created.
+
+SQL> select * from std_dept_1;
+
+STUDENT_NAME         DEPT_NAME                                                                                          
+-------------------- --------------------                                                                               
+Hari                 IT                                                                                                 
+shyam                IT                                                                                                 
+
+SQL> spool off;

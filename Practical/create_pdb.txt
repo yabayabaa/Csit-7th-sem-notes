@@ -1,0 +1,161 @@
+SQL> select name from dba_data_files;
+select name from dba_data_files
+       *
+ERROR at line 1:
+ORA-00904: "NAME": invalid identifier 
+
+
+SQL> select filename from dba_data_files;
+select filename from dba_data_files
+       *
+ERROR at line 1:
+ORA-00904: "FILENAME": invalid identifier 
+
+
+SQL> desc dba_data_files;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ FILE_NAME                                          VARCHAR2(513)
+ FILE_ID                                            NUMBER
+ TABLESPACE_NAME                                    VARCHAR2(30)
+ BYTES                                              NUMBER
+ BLOCKS                                             NUMBER
+ STATUS                                             VARCHAR2(9)
+ RELATIVE_FNO                                       NUMBER
+ AUTOEXTENSIBLE                                     VARCHAR2(3)
+ MAXBYTES                                           NUMBER
+ MAXBLOCKS                                          NUMBER
+ INCREMENT_BY                                       NUMBER
+ USER_BYTES                                         NUMBER
+ USER_BLOCKS                                        NUMBER
+ ONLINE_STATUS                                      VARCHAR2(7)
+ LOST_WRITE_PROTECT                                 VARCHAR2(7)
+
+SQL> select file_name from dba_data_files;
+
+FILE_NAME                                                                       
+--------------------------------------------------------------------------------
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\USERS01.DBF                         
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\UNDOTBS01.DBF                       
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSTEM01.DBF                        
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\SYSAUX01.DBF                        
+
+SQL> create pluggable database XEPDB2 from PDBSEED
+  2  FILE_NAME_CONVERT= ('C:\app\yogaraj.joshi\product\21c\oradata\XE\pdbseed', 'C:\app\yogaraj.joshi\product\21c\oradata\XE\xepdb2');
+create pluggable database XEPDB2 from PDBSEED
+*
+ERROR at line 1:
+ORA-65011: Pluggable database PDBSEED does not exist. 
+
+
+SQL> 
+SQL> shwo pdbs;
+SP2-0042: unknown command "shwo pdbs" - rest of line ignored.
+SQL> show pdbs;
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED                 
+---------- ------------------------------ ---------- ----------                 
+         2 PDB$SEED                       READ ONLY  NO                         
+         4 XEPDB1                         READ ONLY  NO                         
+SQL> create pluggable database XEPDB2 from PDB$SEED
+  2  FILE_NAME_CONVERT= ('C:\app\yogaraj.joshi\product\21c\oradata\XE\pdbseed', 'C:\app\yogaraj.joshi\product\21c\oradata\XE\xepdb2');
+create pluggable database XEPDB2 from PDB$SEED
+                                      *
+ERROR at line 1:
+ORA-65189: cannot clone a PDB from PDB$SEED as the source PDB 
+
+
+SQL> 
+SQL> create pluggable database XEPDB2 from xepdb1
+  2  FILE_NAME_CONVERT= ('C:\app\yogaraj.joshi\product\21c\oradata\XE\C:\app\yogaraj.joshi\product\21c\oradata\XE\XE\5EDCB8F50BCE41C09804F673E5910009', 'C:\app\yogaraj.joshi\product\21c\oradata\XE\xepdb2');
+create pluggable database XEPDB2 from xepdb1
+*
+ERROR at line 1:
+ORA-65005: missing or invalid file name pattern for file - 
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE41C09804F673E5910009\
+DATAFILE\O1_MF_SYSTEM_LSYP6W2R_.DBF 
+
+
+SQL> 
+SQL> alter session set container=xepdb1
+  2  ;
+
+Session altered.
+
+SQL> select file_name from dba_data_files;
+
+FILE_NAME                                                                       
+--------------------------------------------------------------------------------
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE41C09804F673E5910009\
+DATAFILE\O1_MF_SYSTEM_LSYP6W2R_.DBF                                             
+                                                                                
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE41C09804F673E5910009\
+DATAFILE\O1_MF_SYSAUX_LSYP6W2Y_.DBF                                             
+                                                                                
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE41C09804F673E5910009\
+DATAFILE\O1_MF_UNDOTBS1_LSYP6W31_.DBF                                           
+                                                                                
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE41C09804F673E5910009\
+DATAFILE\USERS02.DBF                                                            
+
+FILE_NAME                                                                       
+--------------------------------------------------------------------------------
+                                                                                
+
+SQL> create pluggable database XEPDB2 from xepdb1
+  2  FILE_NAME_CONVERT= ('C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE41C09804F673E5910009\DATAFILE', 'C:\app\yogaraj.joshi\product\21c\oradata\XE\xepdb2');
+create pluggable database XEPDB2 from xepdb1
+*
+ERROR at line 1:
+ORA-16000: database or pluggable database open for read-only access 
+
+
+SQL> 
+SQL> sho pdbs;
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED                 
+---------- ------------------------------ ---------- ----------                 
+         4 XEPDB1                         READ ONLY  NO                         
+SQL> alter database close;
+alter database close
+*
+ERROR at line 1:
+ORA-65040: operation not allowed from within a pluggable database 
+
+
+SQL> alter session set container=cdb$root;
+
+Session altered.
+
+SQL> show pdbs;
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED                 
+---------- ------------------------------ ---------- ----------                 
+         2 PDB$SEED                       READ ONLY  NO                         
+         4 XEPDB1                         READ ONLY  NO                         
+SQL> alter pluggable database xepdb1 close;
+
+Pluggable database altered.
+
+SQL> alter pluggable database xepdb1 open;
+
+Pluggable database altered.
+
+SQL> show pdbs;
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED                 
+---------- ------------------------------ ---------- ----------                 
+         2 PDB$SEED                       READ ONLY  NO                         
+         4 XEPDB1                         READ WRITE NO                         
+SQL> create pluggable database XEPDB2 from xepdb1
+  2  FILE_NAME_CONVERT= ('C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XE\5EDCB8F50BCE41C09804F673E5910009\DATAFILE', 'C:\app\yogaraj.joshi\product\21c\oradata\XE\xepdb2');
+create pluggable database XEPDB2 from xepdb1
+*
+ERROR at line 1:
+ORA-01276: Cannot add file 
+C:\APP\YOGARAJ.JOSHI\PRODUCT\21C\ORADATA\XE\XEPDB2\O1_MF_SYSTEM_LSYP6W2R_.DBF.  
+File has an Oracle Managed Files file name. 
+
+
+SQL> 
+SQL> exit
